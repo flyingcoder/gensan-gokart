@@ -1,7 +1,9 @@
 ---
 import footBg from '../assets/images/gsgk-foot-bg-dirt.jpg';
 import logoSrc from '../assets/images/logo-with-text.png';
+import { hours, MESSENGER_URL } from '../data/site';
 const year = new Date().getFullYear();
+const bookHref = Astro.url.pathname === '/' ? '#book' : '/booking';
 ---
 
 <footer class="relative overflow-hidden border-t border-brand-red/30 pt-12 pb-6">
@@ -24,17 +26,17 @@ const year = new Date().getFullYear();
       </p>
       <div class="flex flex-col sm:flex-row gap-3 justify-center">
         <a
-          href="/booking"
-          class="inline-flex items-center justify-center bg-action-blue hover:bg-action-blue-hover text-white font-semibold px-6 py-3 rounded transition-colors"
-          onclick="gtag?.('event','book_now_click',{location:'footer'})"
+          href={bookHref}
+          class="inline-flex items-center justify-center bg-action-fill hover:bg-action-fill-hover text-white font-bold px-6 py-3.5 rounded-lg transition-colors"
+          onclick="window.gtag?.('event','book_now_click',{location:'footer'})"
         >
           Book Your Ride
         </a>
         <a
-          href="https://m.me/gensangokart"
+          href={MESSENGER_URL}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center justify-center border border-brand-cream/30 hover:border-brand-yellow text-brand-cream hover:text-brand-yellow font-semibold px-6 py-3 rounded transition-colors"
+          class="inline-flex items-center justify-center border-2 border-action-blue text-action-blue hover:bg-action-blue/10 font-bold px-6 py-3 rounded-lg transition-colors"
         >
           Message on Messenger
         </a>
@@ -57,7 +59,7 @@ const year = new Date().getFullYear();
           />
         </div>
         <p class="text-brand-muted text-sm leading-relaxed">
-          General Santos City's premier off-road go-kart experience. Family-friendly, beginner-safe, adrenaline-guaranteed.
+          Off-road go-kart track in General Santos City. Built for families, barkadas, and teams.
         </p>
       </div>
 
@@ -66,14 +68,14 @@ const year = new Date().getFullYear();
         <h3 class="text-brand-cream font-semibold text-sm uppercase tracking-widest mb-3">Quick Links</h3>
         <ul class="space-y-2 text-sm" role="list">
           {[
-            { href: '/packages', label: 'Packages & Pricing' },
+            { href: '/packages', label: 'Packages' },
             { href: '/booking', label: 'Book a Ride' },
             { href: '/about', label: 'About the Experience' },
             { href: '/events', label: 'Upcoming Events' },
             { href: '/contact', label: 'Location & Contact' },
           ].map(({ href, label }) => (
             <li>
-              <a href={href} class="text-brand-muted hover:text-action-blue transition-colors">{label}</a>
+              <a href={href} class="text-brand-cream/85 hover:text-action-blue underline-offset-4 hover:underline transition-colors">{label}</a>
             </li>
           ))}
         </ul>
@@ -82,13 +84,14 @@ const year = new Date().getFullYear();
       <!-- Social & Contact -->
       <div>
         <h3 class="text-brand-cream font-semibold text-sm uppercase tracking-widest mb-3">Find Us</h3>
-        <p class="text-brand-muted text-sm mb-3">General Santos City, South Cotabato, Philippines</p>
-        <div class="flex gap-3">
+        <p class="text-brand-muted text-sm">General Santos City, South Cotabato, Philippines</p>
+        <p class="text-brand-cream text-sm mb-3">Open <span class="tabular-nums font-semibold">{hours}</span></p>
+        <div class="flex gap-5">
           <a
             href="https://www.facebook.com/gensangokart"
             target="_blank"
             rel="noopener noreferrer"
-            class="text-brand-muted hover:text-action-blue transition-colors"
+            class="inline-flex p-2 -m-2 text-brand-cream/85 hover:text-action-blue transition-colors"
             aria-label="Facebook"
           >
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -99,7 +102,7 @@ const year = new Date().getFullYear();
             href="https://www.instagram.com/gensangokart"
             target="_blank"
             rel="noopener noreferrer"
-            class="text-brand-muted hover:text-action-blue transition-colors"
+            class="inline-flex p-2 -m-2 text-brand-cream/85 hover:text-action-blue transition-colors"
             aria-label="Instagram"
           >
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -110,7 +113,7 @@ const year = new Date().getFullYear();
             href="https://m.me/gensangokart"
             target="_blank"
             rel="noopener noreferrer"
-            class="text-brand-muted hover:text-action-blue transition-colors"
+            class="inline-flex p-2 -m-2 text-brand-cream/85 hover:text-action-blue transition-colors"
             aria-label="Messenger"
           >
             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">

@@ -26,7 +26,7 @@
   --text-lg: clamp(1.125rem, 1rem + 0.6vw, 1.375rem);
   --text-xl: clamp(1.25rem, 1rem + 1.2vw, 1.75rem);
   --text-2xl: clamp(1.5rem, 1rem + 2vw, 2.25rem);
-  --text-hero: clamp(2.5rem, 1rem + 6vw, 5.5rem);
+  --text-hero: clamp(2.5rem, 1.1rem + 5vw, 4.75rem);
 
   --space-section: clamp(4rem, 3rem + 5vw, 8rem);
 
@@ -36,23 +36,57 @@
 }
 
 @theme {
-  --color-brand-red: #f83a27;
-  --color-brand-red-dark: #7E0A0A;
+  /* Racing palette (docs/color-pallete-design-guide.md) */
+  --color-brand-racing: #A80E0E;      /* Deep Racing Red: primary section ground */
+  --color-brand-red-dark: #7E0A0A;    /* Burnt Red */
+  --color-brand-red: #f83a27;         /* Poster red: headline accents and borders on dark */
   --color-brand-orange: #FF6A1A;
   --color-brand-yellow: #FFC928;
   --color-brand-dirt: #ffa712;
   --color-brand-dark: #2A120D;
   --color-brand-cream: #FFF4E8;
   --color-brand-charcoal: #221815;
-  --color-brand-muted: #6E625D;
-  --color-action-blue: #1FA9FF;
-  --color-action-blue-hover: #0077CC;
-  --font-family-display: 'Barlow Condensed', 'Impact', sans-serif;
-  --font-family-body: 'Inter', system-ui, sans-serif;
-  --font-family-heading: 'Rush Driver', 'Barlow Condensed', sans-serif;
+  /* Secondary text on dark grounds: warm-tinted, 7:1 on #2A120D */
+  --color-brand-muted: #B8A398;
+
+  /* Action blue: clickable things only */
+  --color-action-blue: #1FA9FF;        /* links, outlines and text on dark (6.9:1) */
+  --color-action-fill: #0077CC;        /* button fill under white text (4.7:1) */
+  --color-action-fill-hover: #00609F;
+  --color-action-ink: #00609F;         /* blue text on cream and white */
+  --color-action-blue-hover: #8FDBFF;  /* link hover on dark */
+
+  --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-body: 'Barlow', system-ui, sans-serif;
+  --font-heading: 'Rush Driver', 'Barlow Condensed', sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 h1 {
-  font-family: var(--font-family-heading);
+  font-family: var(--font-heading);
   font-style: italic;
+}
+
+html {
+  scroll-padding-top: 5rem; /* fixed nav */
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+::selection {
+  background: var(--color-brand-yellow);
+  color: var(--color-brand-dark);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-action-blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+input, select, textarea {
+  color-scheme: dark;
+  caret-color: var(--color-brand-yellow);
 }

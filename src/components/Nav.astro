@@ -1,5 +1,6 @@
 ---
-import logoSrc from '../assets/images/logo-with-text.png';
+import { Image } from 'astro:assets';
+import logoSrc from '../assets/images/main-logo-gensan-gokart.png';
 
 const navLinks = [
   { href: '/', label: 'Home' },
@@ -10,6 +11,7 @@ const navLinks = [
   { href: '/contact', label: 'Contact' },
 ];
 const currentPath = Astro.url.pathname;
+const bookHref = currentPath === '/' ? '#book' : '/booking';
 ---
 
 <header class="fixed top-0 left-0 right-0 z-50 bg-brand-dark/95 backdrop-blur-sm border-b border-brand-red/20">
@@ -17,12 +19,12 @@ const currentPath = Astro.url.pathname;
     <div class="flex items-center justify-between h-16">
       <!-- Logo -->
       <a href="/" class="flex items-center group">
-        <img
-          src={logoSrc.src}
-          alt="GenSan GoKart"
-          width={logoSrc.width}
-          height={logoSrc.height}
-          class="h-10 w-auto object-contain"
+        <Image
+          src={logoSrc}
+          alt="GenSan GoKart home"
+          height={96}
+          densities={[1, 2]}
+          class="h-12 w-auto"
           loading="eager"
           fetchpriority="high"
         />
@@ -37,7 +39,7 @@ const currentPath = Astro.url.pathname;
               class={`px-3 py-2 rounded text-sm font-medium transition-colors duration-150 ${
                 currentPath === href
                   ? 'text-brand-yellow bg-brand-red/20'
-                  : 'text-brand-cream/80 hover:text-brand-yellow hover:bg-brand-red/10'
+                  : 'text-brand-cream/85 hover:text-brand-yellow hover:bg-brand-red/10'
               }`}
               aria-current={currentPath === href ? 'page' : undefined}
             >
@@ -47,30 +49,32 @@ const currentPath = Astro.url.pathname;
         ))}
       </ul>
 
-      <!-- Book CTA -->
-      <a
-        href="/booking"
-        class="hidden md:inline-flex items-center gap-2 bg-action-blue hover:bg-action-blue-hover text-white font-semibold text-sm px-4 py-2 rounded transition-colors duration-150"
-        onclick="gtag?.('event','book_now_click',{location:'nav'})"
-      >
-        Book Now
-      </a>
+      <div class="flex items-center gap-2">
+        <!-- Book CTA: visible at every width, one tap from anywhere -->
+        <a
+          href={bookHref}
+          class="inline-flex items-center gap-2 bg-action-fill hover:bg-action-fill-hover text-white font-bold text-sm px-4 py-2.5 rounded-lg transition-colors duration-150"
+          onclick="window.gtag?.('event','book_now_click',{location:'nav'})"
+        >
+          Book Now
+        </a>
 
-      <!-- Mobile hamburger -->
-      <button
-        id="mobile-menu-toggle"
-        aria-expanded="false"
-        aria-controls="mobile-menu"
-        aria-label="Toggle navigation menu"
-        class="md:hidden p-2 text-brand-cream hover:text-brand-yellow transition-colors"
-      >
-        <svg id="icon-open" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-        </svg>
-        <svg id="icon-close" class="w-6 h-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-        </svg>
-      </button>
+        <!-- Mobile hamburger -->
+        <button
+          id="mobile-menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Open menu"
+          class="md:hidden p-2.5 -mr-2 text-brand-cream hover:text-brand-yellow transition-colors"
+        >
+          <svg id="icon-open" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+          <svg id="icon-close" class="w-6 h-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
     </div>
 
     <!-- Mobile menu -->
@@ -80,10 +84,10 @@ const currentPath = Astro.url.pathname;
           <li>
             <a
               href={href}
-              class={`block px-3 py-2 rounded text-sm font-medium transition-colors ${
+              class={`block px-3 py-3 rounded text-base font-medium transition-colors ${
                 currentPath === href
                   ? 'text-brand-yellow bg-brand-red/20'
-                  : 'text-brand-cream/80 hover:text-brand-yellow'
+                  : 'text-brand-cream/85 hover:text-brand-yellow'
               }`}
               aria-current={currentPath === href ? 'page' : undefined}
             >
@@ -91,14 +95,6 @@ const currentPath = Astro.url.pathname;
             </a>
           </li>
         ))}
-        <li class="pt-2">
-          <a
-            href="/booking"
-            class="block text-center bg-action-blue hover:bg-action-blue-hover text-white font-semibold text-sm px-4 py-2 rounded transition-colors"
-          >
-            Book Now
-          </a>
-        </li>
       </ul>
     </div>
   </nav>
@@ -110,11 +106,21 @@ const currentPath = Astro.url.pathname;
   const iconOpen = document.getElementById('icon-open');
   const iconClose = document.getElementById('icon-close');
 
-  toggle?.addEventListener('click', () => {
-    const isOpen = menu?.classList.contains('hidden');
-    menu?.classList.toggle('hidden', !isOpen);
-    toggle.setAttribute('aria-expanded', String(isOpen));
-    iconOpen?.classList.toggle('hidden', isOpen ?? false);
-    iconClose?.classList.toggle('hidden', !(isOpen ?? false));
+  function setOpen(open: boolean, returnFocus = false) {
+    menu?.classList.toggle('hidden', !open);
+    toggle?.setAttribute('aria-expanded', String(open));
+    toggle?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    iconOpen?.classList.toggle('hidden', open);
+    iconClose?.classList.toggle('hidden', !open);
+    if (open) menu?.querySelector<HTMLAnchorElement>('a')?.focus();
+    else if (returnFocus) toggle?.focus();
+  }
+
+  toggle?.addEventListener('click', () => setOpen(menu?.classList.contains('hidden') ?? false));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !menu?.classList.contains('hidden')) setOpen(false, true);
+  });
+  menu?.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('a')) setOpen(false);
   });
 </script>

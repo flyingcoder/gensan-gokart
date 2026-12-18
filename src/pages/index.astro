@@ -7,6 +7,7 @@ import PackagesPreview from '../components/packages/PackagesPreview.astro';
 import FAQ from '../components/faq/FAQ.astro';
 import BookingForm from '../components/booking/BookingForm.astro';
 import Footer from '../components/Footer.astro';
+import { faqs } from '../data/site';
 
 import { getCollection } from 'astro:content';
 const posts = await getCollection('blog').catch(() => []);
@@ -15,13 +16,11 @@ const latestPost = posts.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDat
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: [
-    { '@type': 'Question', name: 'Is go-karting safe?', acceptedAnswer: { '@type': 'Answer', text: 'All riders receive a safety briefing before every session. Helmets and protective gear are provided.' } },
-    { '@type': 'Question', name: 'Is it beginner-friendly?', acceptedAnswer: { '@type': 'Answer', text: 'Yes! No prior experience needed. Our staff guide you through everything.' } },
-    { '@type': 'Question', name: 'What should riders wear?', acceptedAnswer: { '@type': 'Answer', text: 'Comfortable clothing and closed-toe shoes are required. Long pants recommended.' } },
-    { '@type': 'Question', name: 'Is booking required?', acceptedAnswer: { '@type': 'Answer', text: 'Booking is strongly recommended, especially on weekends.' } },
-    { '@type': 'Question', name: 'Are there age requirements?', acceptedAnswer: { '@type': 'Answer', text: 'Riders must be at least 5 years old. Children under 12 need an adult.' } },
-  ],
+  mainEntity: faqs.map(({ q, a }) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
 };
 ---
 
@@ -32,45 +31,37 @@ const faqSchema = {
     <Hero />
     <ExperiencePreview />
     <PackagesPreview />
+    <FAQ />
 
-    <section class="bg-gradient-to-b from-brand-dark to-[#1a0808] py-20 px-4 sm:px-6 lg:px-8" aria-labelledby="booking-form-heading">
+    <section id="book" class="bg-gradient-to-b from-[#5a0b08] to-[#1a0808] py-20 md:py-28 px-4 sm:px-6 lg:px-8" aria-labelledby="booking-form-heading">
       <div class="max-w-2xl mx-auto">
-        <div class="text-center mb-10">
-          <span class="text-brand-orange text-sm font-semibold uppercase tracking-widest">Ready to Ride?</span>
-          <h2 id="booking-form-heading" class="font-display font-black text-brand-cream uppercase mt-2 text-4xl md:text-5xl leading-none">
+        <div class="mb-10">
+          <h2 id="booking-form-heading" class="font-display font-black text-brand-cream uppercase text-4xl md:text-5xl leading-[0.95] tracking-[-0.01em]">
             Book Your <span class="text-brand-yellow">Slot</span>
           </h2>
-          <p class="text-brand-muted mt-2 text-sm">Fill in the form and we'll confirm your booking shortly.</p>
+          <p class="text-brand-cream/85 mt-3 text-lg">Send your details and we'll text or message you to confirm your slot.</p>
         </div>
         <BookingForm inline />
       </div>
     </section>
 
-    <section class="bg-brand-dark py-16 px-4 sm:px-6 lg:px-8" aria-label="Announcement and FAQ">
-      <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
-        <!-- Latest Announcement -->
-        <div>
-          {latestPost ? (
-            <>
-              <span class="text-brand-orange text-sm font-semibold uppercase tracking-widest">Latest Announcement</span>
-              <div class="mt-4 bg-brand-red-dark/20 border border-brand-red/20 rounded-2xl p-6">
-                <p class="text-brand-muted text-xs mb-2">{latestPost.data.pubDate.toLocaleDateString('en-PH', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
-                <h2 id="announcement-heading" class="font-display font-bold text-brand-cream text-2xl uppercase leading-tight mb-2">{latestPost.data.title}</h2>
-                <p class="text-brand-cream/65 text-sm leading-relaxed mb-4">{latestPost.data.excerpt}</p>
-                <a href={`/blog/${latestPost.id}`} class="text-action-blue hover:underline text-sm font-semibold">Read More →</a>
-              </div>
-            </>
-          ) : (
-            <div class="bg-brand-red-dark/20 border border-brand-red/20 rounded-2xl p-6">
-              <span class="text-brand-orange text-sm font-semibold uppercase tracking-widest">Latest Announcement</span>
-              <p class="text-brand-muted text-sm mt-3">No announcements yet. Follow us on Facebook for updates.</p>
-            </div>
-          )}
+    {latestPost && (
+      <aside class="bg-[#1a0808] border-t border-brand-cream/10 px-4 sm:px-6 lg:px-8 py-8" aria-labelledby="announcement-heading">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center gap-x-8 gap-y-2">
+          <p class="text-brand-muted text-sm shrink-0">
+            Latest announcement ·
+            <time datetime={latestPost.data.pubDate.toISOString()}>
+              {latestPost.data.pubDate.toLocaleDateString('en-PH', { year: 'numeric', month: 'long', day: 'numeric' })}
+            </time>
+          </p>
+          <div class="flex-1 min-w-0">
+            <h2 id="announcement-heading" class="font-display font-bold text-brand-cream text-xl uppercase leading-tight">{latestPost.data.title}</h2>
+            <p class="text-brand-cream/80 text-sm">{latestPost.data.excerpt}</p>
+          </div>
+          <a href={`/blog/${latestPost.id}`} class="text-action-blue hover:text-action-blue-hover underline underline-offset-4 font-semibold shrink-0">Read more</a>
         </div>
-        <!-- FAQ -->
-        <FAQ inline />
-      </div>
-    </section>
+      </aside>
+    )}
   </main>
   <Footer />
 </BaseLayout>

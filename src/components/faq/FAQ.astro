@@ -1,111 +1,37 @@
 ---
-interface Props {
-  inline?: boolean;
-}
-const { inline = false } = Astro.props;
-
-const faqs = [
-  {
-    q: 'Is it safe?',
-    a: 'Absolutely. All riders receive a safety briefing before every session. Helmets and protective gear are provided. Our track is designed with safety barriers and trained staff are always present.',
-  },
-  {
-    q: 'Is it beginner-friendly?',
-    a: "Yes! You don't need any prior experience. Our staff will guide you through everything — how to operate the kart, the track layout, and all safety rules. First-timers are always welcome.",
-  },
-  {
-    q: 'What should riders wear?',
-    a: "Wear comfortable clothing that you don't mind getting dirty. Closed-toe shoes are required — sandals and flip-flops are not allowed on the track. We recommend long pants for extra comfort.",
-  },
-  {
-    q: 'Is booking required?',
-    a: 'Booking is strongly recommended, especially on weekends and holidays. Walk-ins are welcome when slots are available, but we cannot guarantee availability without a reservation.',
-  },
-  {
-    q: 'Are there age or height requirements?',
-    a: 'Riders must be at least 5 years old and tall enough to reach the pedals comfortably. Children under 12 must be accompanied by an adult. Contact us for specific measurements.',
-  },
-];
+import { faqs, MESSENGER_URL } from '../../data/site';
 ---
 
-{inline ? (
-  <div>
-    <div class="mb-6">
-      <span class="text-brand-orange text-sm font-semibold uppercase tracking-widest">Common Questions</span>
-      <h2 class="font-display font-black text-brand-cream uppercase mt-1 text-3xl leading-none">
-        Safety & <span class="text-brand-yellow">FAQ</span>
-      </h2>
-    </div>
-    <div class="space-y-3" role="list">
-      {faqs.map(({ q, a }, i) => (
-        <div class="border border-brand-red/20 rounded-xl overflow-hidden bg-brand-red-dark/10" role="listitem">
-          <button
-            class="w-full flex items-center justify-between gap-4 px-5 py-3.5 text-left text-brand-cream font-semibold hover:text-brand-yellow transition-colors duration-150"
-            aria-expanded="false"
-            aria-controls={`faq-answer-${i}`}
-            id={`faq-btn-${i}`}
-            onclick={`
-              const btn = this;
-              const answer = document.getElementById('faq-answer-${i}');
-              const expanded = btn.getAttribute('aria-expanded') === 'true';
-              btn.setAttribute('aria-expanded', String(!expanded));
-              answer.hidden = expanded;
-              const icon = btn.querySelector('[data-icon]');
-              icon.style.transform = expanded ? 'rotate(0deg)' : 'rotate(45deg)';
-              gtag?.('event','faq_expand',{question:'${q.replace(/'/g, "\'")}'});
-            `}
-          >
-            <span class="text-sm">{q}</span>
-            <svg data-icon class="w-4 h-4 flex-shrink-0 text-brand-orange transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+<section id="faq" class="bg-brand-dark py-20 md:py-28 px-4 sm:px-6 lg:px-8" aria-labelledby="faq-heading">
+  <div class="max-w-3xl mx-auto">
+    <h2 id="faq-heading" class="font-display font-black text-brand-cream uppercase text-4xl md:text-5xl leading-[0.95] tracking-[-0.01em] mb-3">
+      Safety &amp; <span class="text-brand-yellow">FAQ</span>
+    </h2>
+    <p class="text-brand-muted text-lg mb-10 text-pretty">
+      Something not covered here?
+      <a href={MESSENGER_URL} target="_blank" rel="noopener noreferrer" class="text-action-blue hover:text-action-blue-hover underline underline-offset-4 font-semibold">Ask us on Messenger</a>.
+    </p>
+
+    <div class="faq-list border-t border-brand-cream/15">
+      {faqs.map(({ q, a }) => (
+        <details class="group border-b border-brand-cream/15" data-question={q}>
+          <summary class="flex items-center justify-between gap-6 py-5 cursor-pointer list-none text-brand-cream font-semibold text-lg hover:text-brand-yellow transition-colors duration-150 [&::-webkit-details-marker]:hidden">
+            {q}
+            <svg class="w-5 h-5 shrink-0 text-brand-orange transition-transform duration-300 ease-[var(--ease-out-expo)] group-open:rotate-45" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
             </svg>
-          </button>
-          <div id={`faq-answer-${i}`} role="region" aria-labelledby={`faq-btn-${i}`} hidden>
-            <p class="px-5 pb-4 text-brand-cream/65 text-xs leading-relaxed">{a}</p>
-          </div>
-        </div>
+          </summary>
+          <p class="pb-6 -mt-1 text-brand-cream/85 leading-relaxed max-w-[62ch]">{a}</p>
+        </details>
       ))}
     </div>
   </div>
-) : (
-  <section class="bg-brand-dark py-20 px-4 sm:px-6 lg:px-8" aria-labelledby="faq-heading">
-    <div class="max-w-3xl mx-auto">
-      <div class="text-center mb-12">
-        <span class="text-brand-orange text-sm font-semibold uppercase tracking-widest">Common Questions</span>
-        <h2 id="faq-heading" class="font-display font-black text-brand-cream uppercase mt-2 text-4xl md:text-5xl leading-none">
-          Safety & <span class="text-brand-yellow">FAQ</span>
-        </h2>
-      </div>
-      <div class="space-y-3" role="list">
-        {faqs.map(({ q, a }, i) => (
-          <div class="border border-brand-red/20 rounded-xl overflow-hidden bg-brand-red-dark/10" role="listitem">
-            <button
-              class="w-full flex items-center justify-between gap-4 px-6 py-4 text-left text-brand-cream font-semibold hover:text-brand-yellow transition-colors duration-150 group"
-              aria-expanded="false"
-              aria-controls={`faq-answer-${i}`}
-              id={`faq-btn-${i}`}
-              onclick={`
-                const btn = this;
-                const answer = document.getElementById('faq-answer-${i}');
-                const expanded = btn.getAttribute('aria-expanded') === 'true';
-                btn.setAttribute('aria-expanded', String(!expanded));
-                answer.hidden = expanded;
-                const icon = btn.querySelector('[data-icon]');
-                icon.style.transform = expanded ? 'rotate(0deg)' : 'rotate(45deg)';
-                gtag?.('event','faq_expand',{question:'${q.replace(/'/g, "\'")}'});
-              `}
-            >
-              <span>{q}</span>
-              <svg data-icon class="w-5 h-5 flex-shrink-0 text-brand-orange transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
-              </svg>
-            </button>
-            <div id={`faq-answer-${i}`} role="region" aria-labelledby={`faq-btn-${i}`} hidden>
-              <p class="px-6 pb-5 text-brand-cream/65 text-sm leading-relaxed">{a}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-)}
+</section>
+
+<script>
+  document.querySelectorAll<HTMLDetailsElement>('.faq-list details').forEach((el) => {
+    el.addEventListener('toggle', () => {
+      if (el.open) (window as any).gtag?.('event', 'faq_expand', { question: el.dataset.question });
+    });
+  });
+</script>
