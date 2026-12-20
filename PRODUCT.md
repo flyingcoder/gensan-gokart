@@ -29,7 +29,7 @@ GenSan GoKart is an **off-road dirt-track** go-kart experience in General Santos
 - Visitors are mostly on mobile and often come from Facebook, Messenger or Instagram posts.
 - Messenger is a real booking and inquiry channel alongside the rider app, and the channel for group packages.
 - The site takes no bookings itself: riders book in the rider app, groups over Messenger.
-- Home page conversion flow (`docs/visitor-flow.md`): Hero → Experience Preview → Promo Packages → Rider App → Safety / FAQ → Footer CTA (all bookings go through the rider app at /app).
+- Home page conversion flow (`docs/visitor-flow.md`): Hero → Experience Preview → The Track → Promo Packages → Rider App → Safety / FAQ → Footer CTA (all bookings go through the rider app at /app).
 - Pages: Home, Packages, Rider App, About / Experience, Events (coming soon), Blog / News, Contact / Location.
 
 ## Capabilities and Constraints
@@ -40,6 +40,7 @@ GenSan GoKart is an **off-road dirt-track** go-kart experience in General Santos
 - **Minors** must be accompanied by an adult.
 - **All riders** must sign a waiver.
 - **Packages:** Family (3–6 pax), Barkadahan (7–10 pax), Team Building (10+ pax).
+- **Track:** dirt, about 600 m per lap, 8 corners (from the owner's poster, `src/assets/images/GenSan-Go-Kart-Race-Track-Poster.png`).
 
 **Undecided / do not present as fact:**
 - Package pricing.

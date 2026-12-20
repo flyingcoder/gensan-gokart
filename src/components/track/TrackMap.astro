@@ -1,0 +1,122 @@
+---
+// The track itself, redrawn from the owner's poster
+// (src/assets/images/GenSan-Go-Kart-Race-Track-Poster.png). The path is a spline fitted
+// to the poster's white track band, in the poster's own pixel coordinates.
+import { track, ride } from '../../data/site';
+
+const perRideKm = ((track.lengthM * ride.laps) / 1000).toFixed(1);
+
+const trackPath =
+  'M200 458C487 454 773 454 1060 458C1073 458 1088 461 1098 470C1107 478 1109 493 1110 505C1114 588 1113 672 1110 755C1109 769 1107 784 1098 795C1089 805 1075 813 1062 812C1049 811 1038 802 1030 792C1021 781 1018 766 1012 752C995 710 981 666 962 625C953 606 944 587 930 572C920 562 906 555 892 552C881 550 868 553 858 558C845 564 837 577 825 585C814 592 801 596 790 602C773 611 757 622 740 630C734 633 728 635 722 634C714 632 707 624 700 620C667 600 636 580 602 562C591 556 580 550 568 550C557 550 546 554 536 560C506 578 480 601 450 620C442 625 434 630 425 630C416 630 407 624 400 618C375 598 355 572 330 552C322 545 311 540 300 540C287 540 273 542 262 550C250 558 239 571 236 585C228 619 228 655 230 690C231 701 237 712 245 718C255 725 268 728 280 728C417 730 553 729 690 724C715 723 740 714 765 710C782 707 798 703 815 703C830 703 845 705 858 710C868 714 876 721 882 730C887 738 887 748 888 758C889 770 893 784 888 795C882 809 871 821 858 828C845 835 829 834 815 834C608 836 402 838 195 834C183 834 169 830 160 822C152 814 147 802 147 790C143 695 144 600 147 505C147 493 149 478 158 470C169 460 185 458 200 458Z';
+
+const specs = [
+  { label: 'Distance', value: `~${track.lengthM}`, unit: 'm' },
+  { label: 'Track type', value: track.surface, unit: '' },
+  { label: 'Corners', value: String(track.corners), unit: '' },
+];
+---
+
+<section id="track" class="bg-brand-dark py-20 md:py-28 px-4 sm:px-6 lg:px-8" aria-labelledby="track-heading">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,24rem)_1fr] gap-12 lg:gap-16 items-center">
+    <div class="min-w-0">
+      <h2
+        id="track-heading"
+        class="font-display font-black text-brand-cream uppercase text-4xl md:text-5xl leading-[0.95] tracking-[-0.01em] text-balance"
+      >
+        {track.corners} corners of <span class="text-brand-yellow">pure dirt</span>
+      </h2>
+      <p class="text-brand-cream/90 mt-4 text-lg leading-snug max-w-[42ch] text-pretty">
+        One loop of about {track.lengthM} metres: long straights to open up, tight bends to learn.
+        A regular ride is {ride.laps} laps, close to {perRideKm} km before you come in.
+      </p>
+
+      <dl class="mt-10 grid grid-cols-3 divide-x divide-brand-cream/20 border-y border-brand-cream/20">
+        {specs.map(({ label, value, unit }, i) => (
+          <div class:list={['py-5 min-w-0', i === 0 ? 'pr-3' : 'px-3 sm:px-4']}>
+            <dt class="font-display font-bold text-brand-yellow uppercase text-sm sm:text-base tracking-[0.04em] leading-none">
+              {label}
+            </dt>
+            <dd class="spec-value font-display font-black text-brand-cream uppercase text-3xl sm:text-4xl leading-none mt-2">
+              {value}{unit && <span class="text-xl sm:text-2xl ml-1">{unit}</span>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <figure class="track-map min-w-0" data-track-map>
+      <div class="track-panel rounded-2xl p-5 sm:p-8 md:p-10">
+        <svg
+          viewBox="112 424 1034 446"
+          class="block w-full h-auto"
+          role="img"
+          aria-labelledby="track-map-title"
+        >
+          <title id="track-map-title">
+            Map of the GenSan GoKart track: one loop of about {track.lengthM} metres with {track.corners} corners.
+          </title>
+          <!-- Track edge, then the white surface, as on the poster -->
+          <path d={trackPath} fill="none" stroke="#5E0707" stroke-width="62" stroke-linejoin="round" />
+          <path d={trackPath} fill="none" stroke="#FFF4E8" stroke-width="54" stroke-linejoin="round" />
+          <!-- One lap of racing line, drawn when the map scrolls into view -->
+          <path
+            class="racing-line"
+            d={trackPath}
+            pathLength="1"
+            fill="none"
+            stroke="#A80E0E"
+            stroke-width="7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+      <figcaption class="text-brand-muted text-sm mt-3">
+        Track layout from our race track poster. Not to scale.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .track-panel {
+    background: linear-gradient(155deg, var(--color-brand-racing) 0%, var(--color-brand-red-dark) 100%);
+    box-shadow: 0 24px 48px -20px rgba(26, 8, 8, 0.8);
+  }
+
+  .spec-value {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Visible by default; only hidden once the script has armed the reveal. */
+  .racing-line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+  .track-map[data-armed] .racing-line {
+    stroke-dashoffset: 1;
+  }
+  .track-map[data-armed][data-run] .racing-line {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 2.8s var(--ease-out-expo);
+  }
+</style>
+
+<script>
+  const map = document.querySelector<HTMLElement>('[data-track-map]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (map && !reduce && 'IntersectionObserver' in window) {
+    map.setAttribute('data-armed', '');
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          // Next frame, so the hidden state paints before the transition starts.
+          requestAnimationFrame(() => map.setAttribute('data-run', ''));
+          io.disconnect();
+        }
+      },
+      { threshold: 0.45 },
+    );
+    io.observe(map);
+  }
+</script>

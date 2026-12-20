@@ -21,7 +21,7 @@ npm run preview    # preview production build locally
 ## Site structure
 
 Visitor flow (`docs/visitor-flow.md`):
-Hero → Experience Preview → Promo Packages → Rider App → Safety / FAQ → Footer CTA (all bookings go through the rider app at /app)
+Hero → Experience Preview → The Track → Promo Packages → Rider App → Safety / FAQ → Footer CTA (all bookings go through the rider app at /app)
 
 Packages: Family (3–6 pax), Barkadahan (7–10 pax), Team Building (10+ pax)
 

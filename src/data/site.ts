@@ -16,6 +16,13 @@ export const ride = {
   includes: ['Helmet', 'Safety briefing', '8 laps'],
 };
 
+// From the owner's track poster (src/assets/images/GenSan-Go-Kart-Race-Track-Poster.png).
+export const track = {
+  lengthM: 600, // approximate: the poster says "~600 m"
+  surface: 'Dirt',
+  corners: 8,
+};
+
 export const hours = '9AM–9PM';
 export const hoursLong = '9:00 AM to 9:00 PM';
 
