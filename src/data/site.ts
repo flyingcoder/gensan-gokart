@@ -2,6 +2,11 @@
 // FAQ, its JSON-LD, the hero and the booking checklist can't drift apart.
 // Do not add claims here that the owner hasn't confirmed.
 
+// Stable JSON-LD ids. BaseLayout declares the business and website once; pages
+// (FAQ, contact, blog posts) refer to them by id instead of redeclaring them.
+export const BUSINESS_ID = 'https://gensan-gokart.com/#business';
+export const WEBSITE_ID = 'https://gensan-gokart.com/#website';
+
 export const MESSENGER_URL = 'https://m.me/gensangokart';
 
 // The rider app (PWA, repo: gsgk-pwa). Riders book a heat and keep their logbook there.
@@ -23,8 +28,34 @@ export const track = {
   corners: 8,
 };
 
-export const hours = '9AM–9PM';
-export const hoursLong = '9:00 AM to 9:00 PM';
+// From the owner's Google Business Profile (https://maps.app.goo.gl/BER2kKtz41ofMwtv7),
+// confirmed by the owner on 2026-12-21.
+export const location = {
+  googleName: 'GenSan Go-Kart Leisure Hub', // the business name on Google Maps
+  street: 'Purok Spring Mudia',
+  barangay: 'Labangal',
+  city: 'General Santos City',
+  province: 'South Cotabato',
+  region: 'SOCCSKSARGEN',
+  postalCode: '9500',
+  country: 'PH',
+  lat: 6.1107947,
+  lng: 125.1272385,
+  mapsUrl: 'https://maps.app.goo.gl/BER2kKtz41ofMwtv7',
+  // Keyless Google Maps embed centred on the listing.
+  embedUrl: 'https://maps.google.com/maps?q=6.1107947,125.1272385&z=16&output=embed',
+};
+
+export const PHONE = {
+  display: '0906 836 0163',
+  tel: '+639068360163', // E.164, for tel: links and schema
+};
+
+// Open every day. Confirmed by the owner on 2026-12-21 (was 9 PM before).
+export const hours = '9AM–10PM, Mon–Sun';
+export const hoursLong = '9:00 AM to 10:00 PM, Monday to Sunday';
+// schema.org openingHoursSpecification values
+export const openingHours = { opens: '09:00', closes: '22:00' };
 
 export const rules = [
   'Minors must ride with an adult present.',

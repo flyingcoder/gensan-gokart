@@ -4,15 +4,15 @@ import logoSrc from '../assets/images/main-logo-gensan-gokart.png';
 
 const navLinks = [
   { href: '/', label: 'Home' },
-  { href: '/packages', label: 'Packages' },
-  { href: '/about', label: 'Experience' },
-  { href: '/app', label: 'Rider App' },
-  { href: '/events', label: 'Events' },
-  { href: '/blog', label: 'News' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/packages/', label: 'Packages' },
+  { href: '/about/', label: 'Experience' },
+  { href: '/app/', label: 'Rider App' },
+  { href: '/events/', label: 'Events' },
+  { href: '/blog/', label: 'News' },
+  { href: '/contact/', label: 'Contact' },
 ];
 const currentPath = Astro.url.pathname;
-const bookHref = '/app';
+const bookHref = '/app/';
 ---
 
 <header class="fixed top-0 left-0 right-0 z-50 bg-brand-dark/95 backdrop-blur-sm border-b border-brand-red/20">
@@ -27,7 +27,6 @@ const bookHref = '/app';
           densities={[1, 2]}
           class="h-12 w-auto"
           loading="eager"
-          fetchpriority="high"
         />
       </a>
 

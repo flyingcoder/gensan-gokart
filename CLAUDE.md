@@ -40,7 +40,7 @@ Packages: Family (3–6 pax), Barkadahan (7–10 pax), Team Building (10+ pax)
 
 - Facebook: https://www.facebook.com/gensangokart
 - Messenger: https://m.me/gensangokart
-- Instagram: https://www.instagram.com/gensangokart _(confirm handle before going live)_
+- Instagram: none yet (no account). Don't link one until it exists.
 
 ## Before going live
 

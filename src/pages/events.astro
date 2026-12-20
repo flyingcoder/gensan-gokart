@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import { MESSENGER_URL, packages } from '../data/site';
 ---
 
 <BaseLayout
@@ -10,7 +11,7 @@ import Footer from '../components/Footer.astro';
 >
   <Nav />
   <main id="main-content" class="pt-16">
-    <div class="min-h-screen bg-gradient-to-b from-[#1a0808] to-brand-dark flex items-center">
+    <div class="bg-gradient-to-b from-[#1a0808] to-brand-dark flex items-center">
       <div class="max-w-2xl mx-auto px-4 sm:px-6 py-24 text-center">
         <span class="text-brand-orange text-sm font-semibold uppercase tracking-widest">Coming Soon</span>
         <h1 class="font-display font-black text-brand-cream uppercase mt-2 text-5xl md:text-6xl leading-none">
@@ -30,7 +31,7 @@ import Footer from '../components/Footer.astro';
             Follow on Facebook
           </a>
           <a
-            href="/contact"
+            href="/contact/"
             class="inline-flex items-center justify-center border-2 border-brand-cream/30 hover:border-brand-yellow text-brand-cream hover:text-brand-yellow font-semibold px-6 py-3 rounded-lg transition-colors"
           >
             Inquire About Private Events
@@ -38,6 +39,45 @@ import Footer from '../components/Footer.astro';
         </div>
       </div>
     </div>
+
+    <!-- Group outings run today through the packages, so this page is useful
+         (and indexable) before the first public event is announced. -->
+    <section class="bg-brand-dark pb-24 px-4 sm:px-6 lg:px-8" aria-labelledby="group-events-heading">
+      <div class="max-w-4xl mx-auto">
+        <h2 id="group-events-heading" class="font-display font-black text-brand-cream uppercase text-3xl md:text-4xl leading-none text-center">
+          Bring your group <span class="text-brand-yellow">now</span>
+        </h2>
+        <p class="text-brand-cream/65 mt-4 text-center leading-relaxed max-w-2xl mx-auto">
+          You don't have to wait for an event. Book the track for your family, barkada, company or school
+          with one of our group packages, and message us on Messenger for a group rate.
+        </p>
+        <ul class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
+          {packages.map((pkg) => (
+            <li class="rounded-2xl border border-brand-red/25 bg-brand-red-dark/15 p-6">
+              <h3 class="font-display font-bold text-brand-yellow uppercase text-xl">{pkg.label}</h3>
+              <p class="text-brand-cream font-semibold mt-1">{pkg.paxLabel} riders</p>
+              <p class="text-brand-cream/70 text-sm mt-3 leading-relaxed">{pkg.bestFor}</p>
+            </li>
+          ))}
+        </ul>
+        <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href={MESSENGER_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center bg-action-fill hover:bg-action-fill-hover text-white font-bold px-6 py-3 rounded-lg transition-colors"
+          >
+            Ask for a Group Rate
+          </a>
+          <a
+            href="/packages/"
+            class="inline-flex items-center justify-center border-2 border-brand-cream/30 hover:border-brand-yellow text-brand-cream hover:text-brand-yellow font-semibold px-6 py-3 rounded-lg transition-colors"
+          >
+            Compare Packages
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
   <Footer />
 </BaseLayout>

@@ -9,6 +9,8 @@ export default defineConfig({
   // Image CDN (/.netlify/images), which only exists on Netlify and breaks local builds.
   adapter: netlify({ imageCDN: false }),
   site: 'https://gensan-gokart.com',
+  // Match the canonical URLs (/about/) so internal links never hit a redirect.
+  trailingSlash: 'always',
   integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],
