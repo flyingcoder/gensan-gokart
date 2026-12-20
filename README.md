@@ -81,11 +81,11 @@ Blue is reserved for interactive/clickable elements. Do not use it decoratively.
 - [ ] Form submission tested end-to-end on Netlify preview
 - [ ] Email notification confirmed on real booking
 - [ ] Mobile viewports tested: 320px, 375px, 768px
-- [ ] Facebook and Instagram links verified
+- [ ] Facebook link verified
 - [ ] Custom domain + HTTPS active on Netlify
 
 ## Social
 
 - Facebook: https://www.facebook.com/gensangokart
 - Messenger: https://m.me/gensangokart
-- Instagram: https://www.instagram.com/gensangokart *(confirm handle before going live)*
+- Instagram: none yet. Add it to the footer, contact page and `sameAs` in `BaseLayout.astro` once the account exists.

@@ -35,7 +35,10 @@ GenSan GoKart is an **off-road dirt-track** go-kart experience in General Santos
 ## Capabilities and Constraints
 
 **Confirmed facts:**
-- **Hours:** 9:00 AM – 9:00 PM. The contact page schema currently says `Mo-Su 08:00-20:00` and must be corrected. Days of operation have not been confirmed.
+- **Hours:** 9:00 AM – 10:00 PM, Monday to Sunday (confirmed 2026-12-21).
+- **Location:** Purok Spring Mudia, Barangay Labangal, General Santos City 9500. Google Maps listing: "GenSan Go-Kart Leisure Hub" (https://maps.app.goo.gl/BER2kKtz41ofMwtv7).
+- **Phone:** 0906 836 0163.
+- **Social:** Facebook and Messenger only. There is no Instagram account yet.
 - **Regular ride:** ₱550 per rider. This includes a helmet, a safety briefing and an 8-lap ride.
 - **Minors** must be accompanied by an adult.
 - **All riders** must sign a waiver.
@@ -46,8 +49,6 @@ GenSan GoKart is an **off-road dirt-track** go-kart experience in General Santos
 - Package pricing.
 - Package inclusions as currently written in `PackagesPreview.astro` (e.g. "mini race tournament", "dedicated track slot", "customizable program"). These are placeholders until confirmed.
 - Minimum age and height requirements. None are set beyond the minors-with-adult rule.
-- The exact street address. The site currently states only General Santos City.
-- Instagram handle (`@gensangokart` is unconfirmed).
 - Events page content. It is a "coming soon" page.
 
 **Terminology:** "barkada" / "Barkadahan" (friend group) and "pax" (persons) are intentional local terms.

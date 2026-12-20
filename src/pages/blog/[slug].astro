@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
 import { getCollection, render } from 'astro:content';
+import { BUSINESS_ID, WEBSITE_ID } from '../../data/site';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog').catch(() => []);
@@ -11,9 +12,29 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+
+const postSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.excerpt,
+  datePublished: post.data.pubDate.toISOString(),
+  url: Astro.url.href,
+  mainEntityOfPage: Astro.url.href,
+  inLanguage: 'en-PH',
+  author: { '@id': BUSINESS_ID },
+  publisher: { '@id': BUSINESS_ID },
+  isPartOf: { '@id': WEBSITE_ID },
+};
 ---
 
-<BaseLayout title={`${post.data.title} — GenSan GoKart`} description={post.data.excerpt}>
+<BaseLayout
+  title={`${post.data.title} — GenSan GoKart`}
+  description={post.data.excerpt}
+  ogType="article"
+  publishedTime={post.data.pubDate}
+>
+  <script type="application/ld+json" set:html={JSON.stringify(postSchema)} slot="head" />
   <Nav />
   <main id="main-content" class="pt-16">
     <article class="bg-brand-dark min-h-screen py-16 px-4 sm:px-6 lg:px-8">
@@ -26,8 +47,8 @@ const { Content } = await render(post);
           <Content />
         </div>
         <div class="mt-12 flex flex-col sm:flex-row gap-4 justify-center border-t border-brand-red/20 pt-10">
-          <a href="/app" class="inline-flex justify-center items-center bg-action-fill hover:bg-action-fill-hover text-white font-bold px-8 py-3 rounded-lg transition-colors">Book Now</a>
-          <a href="/packages" class="inline-flex justify-center items-center border-2 border-brand-yellow/50 hover:border-brand-yellow text-brand-yellow font-semibold px-8 py-3 rounded-lg transition-colors">View Packages</a>
+          <a href="/app/" class="inline-flex justify-center items-center bg-action-fill hover:bg-action-fill-hover text-white font-bold px-8 py-3 rounded-lg transition-colors">Book Now</a>
+          <a href="/packages/" class="inline-flex justify-center items-center border-2 border-brand-yellow/50 hover:border-brand-yellow text-brand-yellow font-semibold px-8 py-3 rounded-lg transition-colors">View Packages</a>
         </div>
       </div>
     </article>

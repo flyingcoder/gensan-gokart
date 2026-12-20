@@ -5,8 +5,6 @@ excerpt: We are officially open! Come experience General Santos City's first off
 featured: true
 ---
 
-# Welcome to GenSan GoKart
-
 We're thrilled to announce that GenSan GoKart is officially open for riders in General Santos City!
 
 ## What to Expect
@@ -15,4 +13,4 @@ Our off-road dirt track is designed for all skill levels — whether you're a fi
 
 ## Book Now
 
-Don't wait — slots fill up fast on weekends. [Book your ride today](/app) and be one of the first to hit the track!
+Don't wait — slots fill up fast on weekends. [Book your ride today](/app/) and be one of the first to hit the track!

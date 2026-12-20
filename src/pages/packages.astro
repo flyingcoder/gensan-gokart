@@ -90,13 +90,13 @@ const packages = [
             </div>
             <div class="flex flex-col justify-center items-center p-8 bg-brand-dark/50 gap-4">
               <a
-                href="/app"
+                href="/app/"
                 class="w-full text-center bg-action-fill hover:bg-action-fill-hover text-white font-bold py-3 px-6 rounded-lg transition-colors"
                 onclick={`window.gtag?.('event','reserve_package_click',{package:'${id}',location:'packages_page'}); window.fbq?.('track','InitiateCheckout');`}
               >
                 Reserve This Package
               </a>
-              <a href="/contact" class="text-brand-muted hover:text-brand-cream text-sm transition-colors text-center">
+              <a href="/contact/" class="text-brand-muted hover:text-brand-cream text-sm transition-colors text-center">
                 Have questions? Contact us →
               </a>
             </div>
