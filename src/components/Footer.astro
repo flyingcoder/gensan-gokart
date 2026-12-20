@@ -3,7 +3,7 @@ import footBg from '../assets/images/gsgk-foot-bg-dirt.jpg';
 import logoSrc from '../assets/images/logo-with-text.png';
 import { hours, MESSENGER_URL } from '../data/site';
 const year = new Date().getFullYear();
-const bookHref = Astro.url.pathname === '/' ? '#book' : '/booking';
+const bookHref = '/app';
 ---
 
 <footer class="relative overflow-hidden border-t border-brand-red/30 pt-12 pb-6">
@@ -69,7 +69,7 @@ const bookHref = Astro.url.pathname === '/' ? '#book' : '/booking';
         <ul class="space-y-2 text-sm" role="list">
           {[
             { href: '/packages', label: 'Packages' },
-            { href: '/booking', label: 'Book a Ride' },
+            { href: '/app', label: 'Book a Ride' },
             { href: '/about', label: 'About the Experience' },
             { href: '/events', label: 'Upcoming Events' },
             { href: '/contact', label: 'Location & Contact' },

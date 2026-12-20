@@ -5,7 +5,7 @@ import Hero from '../components/hero/Hero.astro';
 import ExperiencePreview from '../components/experience/ExperiencePreview.astro';
 import PackagesPreview from '../components/packages/PackagesPreview.astro';
 import FAQ from '../components/faq/FAQ.astro';
-import BookingForm from '../components/booking/BookingForm.astro';
+import AppInvite from '../components/app/AppInvite.astro';
 import Footer from '../components/Footer.astro';
 import { faqs } from '../data/site';
 
@@ -31,19 +31,8 @@ const faqSchema = {
     <Hero />
     <ExperiencePreview />
     <PackagesPreview />
+    <AppInvite />
     <FAQ />
-
-    <section id="book" class="bg-gradient-to-b from-[#5a0b08] to-[#1a0808] py-20 md:py-28 px-4 sm:px-6 lg:px-8" aria-labelledby="booking-form-heading">
-      <div class="max-w-2xl mx-auto">
-        <div class="mb-10">
-          <h2 id="booking-form-heading" class="font-display font-black text-brand-cream uppercase text-4xl md:text-5xl leading-[0.95] tracking-[-0.01em]">
-            Book Your <span class="text-brand-yellow">Slot</span>
-          </h2>
-          <p class="text-brand-cream/85 mt-3 text-lg">Send your details and we'll text or message you to confirm your slot.</p>
-        </div>
-        <BookingForm inline />
-      </div>
-    </section>
 
     {latestPost && (
       <aside class="bg-[#1a0808] border-t border-brand-cream/10 px-4 sm:px-6 lg:px-8 py-8" aria-labelledby="announcement-heading">

@@ -2,10 +2,11 @@
   command = "npm run build"
   publish = "dist"
 
-[[redirects]]
-  from = "/api/*"
-  to = "/.netlify/functions/:splat"
-  status = 200
-
 [context.production.environment]
   NODE_VERSION = "22"
+
+# /booking was retired: bookings now go through the rider app (see /app).
+[[redirects]]
+  from = "/booking"
+  to = "/app"
+  status = 301

@@ -23,7 +23,7 @@ const localBusinessSchema = {
   '@type': 'LocalBusiness',
   name: 'GenSan GoKart',
   description: 'Off-road go-kart experience in General Santos City, Philippines.',
-  url: 'https://gensangokart.com',
+  url: 'https://gensan-gokart.com',
   sameAs: [
     'https://www.facebook.com/gensangokart',
     'https://www.instagram.com/gensangokart',
@@ -46,6 +46,13 @@ const localBusinessSchema = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+
+    <!-- Favicons (files in public/). The 470 KB favicon.svg is a wrapped raster, so it is not linked. -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#2A120D" />
 
     <!-- Open Graph -->
     <meta property="og:title" content={title} />

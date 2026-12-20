@@ -4,6 +4,11 @@
 
 export const MESSENGER_URL = 'https://m.me/gensangokart';
 
+// The rider app (PWA, repo: gsgk-pwa). Riders book a heat and keep their logbook there.
+// Installing only works on the app's own origin, so every install step links here first.
+export const APP_URL = 'https://app.gensan-gokart.com';
+export const APP_NAME = 'GSGK app';
+
 export const ride = {
   price: '₱550',
   priceNote: 'per rider',

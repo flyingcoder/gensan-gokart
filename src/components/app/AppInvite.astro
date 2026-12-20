@@ -1,0 +1,438 @@
+---
+// Hands visitors over to the rider app (gsgk-pwa): what it does, then how to put it
+// on a home screen for their device. A browser can only install a PWA from the app's
+// own origin, so this section explains and links; the app's own prompt does the install.
+import QRCode from 'qrcode';
+import { APP_URL, APP_NAME, ride } from '../../data/site';
+
+interface Props {
+  /** h1 on the dedicated /app page, h2 when it sits inside the home page. */
+  as?: 'h1' | 'h2';
+  location?: string;
+}
+const { as: Heading = 'h2', location = 'home' } = Astro.props;
+
+const qrSvg = await QRCode.toString(APP_URL, {
+  type: 'svg',
+  margin: 1,
+  errorCorrectionLevel: 'M',
+  color: { dark: '#2A120DFF', light: '#FFF4E8FF' },
+});
+const appHost = new URL(APP_URL).host;
+
+const uses = [
+  {
+    title: 'Book a heat',
+    desc: 'Pick a day and see how many karts are left in each heat, updated live. Book yours in a few taps.',
+  },
+  {
+    title: `Ride your ${ride.laps} laps`,
+    desc: `${ride.price} ${ride.priceNote}, with a helmet and a safety briefing included.`,
+  },
+  {
+    title: 'Get it stamped',
+    desc: 'Every heat you ride is stamped into your logbook, so all your rides stay in one place.',
+  },
+];
+
+// A brand-new rider's logbook really does look like this: no heat inked in, blank stamps.
+const blankStamps = Array.from({ length: 8 }, (_, i) => i);
+---
+
+<section
+  id="app"
+  class="app-invite relative isolate overflow-hidden bg-brand-red-dark py-20 md:py-28 px-4 sm:px-6 lg:px-8"
+  aria-labelledby="app-heading"
+  data-app-invite
+  data-location={location}
+>
+  <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[1fr_minmax(0,26rem)] gap-12 lg:gap-20 items-start">
+    <div class="min-w-0">
+      <Heading
+        id="app-heading"
+        class="font-display font-black text-brand-cream uppercase text-4xl md:text-5xl leading-[0.95] tracking-[-0.01em] text-balance"
+      >
+        Your rider's <span class="text-brand-yellow">logbook</span>
+      </Heading>
+      <p class="text-brand-cream/90 mt-4 text-lg leading-snug max-w-[46ch] text-pretty">
+        The {APP_NAME} is where you book a heat and keep every ride you take. Sign in with your email. No password needed.
+      </p>
+
+      <ul class="mt-8 divide-y divide-brand-cream/20 border-y border-brand-cream/20" role="list">
+        {uses.map(({ title, desc }) => (
+          <li class="py-4 grid grid-cols-1 sm:grid-cols-[13rem_1fr] gap-x-6 gap-y-1">
+            <h3 class="font-display font-bold text-brand-yellow uppercase text-xl leading-tight">{title}</h3>
+            <p class="text-brand-cream/90 leading-relaxed max-w-[52ch] text-pretty">{desc}</p>
+          </li>
+        ))}
+      </ul>
+
+      <!-- Install guide -->
+      <div class="mt-12">
+        <h3 class="font-display font-black text-brand-cream uppercase text-2xl md:text-3xl leading-none">
+          Put it on your home screen
+        </h3>
+        <p class="text-brand-cream/85 mt-2 max-w-[52ch] text-pretty">
+          It opens in one tap like any other app. Nothing to download from an app store.
+        </p>
+
+        <!-- Shown by script inside Facebook, Messenger, Instagram and other in-app browsers -->
+        <div
+          data-inapp-notice
+          hidden
+          class="mt-5 rounded-xl border-2 border-brand-yellow/70 bg-brand-dark/60 p-4 text-brand-cream"
+          role="note"
+        >
+          <p class="font-semibold">
+            You're viewing this inside <span data-inapp-name>another app</span>.
+          </p>
+          <p class="text-brand-cream/85 mt-1 text-pretty">
+            Apps can't be installed from here. Copy the link and open it in <span data-browser-name>your browser</span> first.
+          </p>
+          <button
+            type="button"
+            data-copy-link
+            class="mt-3 inline-flex items-center gap-2 border-2 border-action-blue text-action-blue hover:bg-action-blue/10 font-bold px-4 py-2.5 rounded-lg transition-colors duration-150"
+          >
+            <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="11" height="11" rx="2" />
+              <path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />
+            </svg>
+            <span data-copy-label>Copy app link</span>
+          </button>
+          <p data-copy-fallback hidden class="mt-2 text-sm text-brand-cream/85">
+            Couldn't copy automatically. The link is <span class="font-semibold select-all">{APP_URL}</span>
+          </p>
+        </div>
+
+        <div class="mt-6">
+          <div role="tablist" aria-label="Your device" class="inline-flex rounded-lg border-2 border-brand-cream/25 p-1 gap-1" data-tablist>
+            <button type="button" role="tab" id="app-tab-iphone" aria-controls="app-panel-iphone" aria-selected="true" tabindex="0" data-tab="iphone" class="device-tab">iPhone / iPad</button>
+            <button type="button" role="tab" id="app-tab-android" aria-controls="app-panel-android" aria-selected="false" tabindex="-1" data-tab="android" class="device-tab">Android</button>
+            <button type="button" role="tab" id="app-tab-computer" aria-controls="app-panel-computer" aria-selected="false" tabindex="-1" data-tab="computer" class="device-tab">Computer</button>
+          </div>
+
+          <div id="app-panel-iphone" role="tabpanel" aria-labelledby="app-tab-iphone" data-panel="iphone" class="mt-5" tabindex="0">
+            <ol class="install-steps" role="list">
+              <li>
+                <span class="step-num" aria-hidden="true">1</span>
+                <span>Open the app in <strong>Safari</strong>. Other browsers on iPhone can't install it.</span>
+              </li>
+              <li>
+                <span class="step-num" aria-hidden="true">2</span>
+                <span class="inline-flex flex-wrap items-center gap-x-1.5">
+                  Tap
+                  <svg class="step-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12" /><path d="M8 7l4-4 4 4" /><path d="M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8" /></svg>
+                  <span><strong>Share</strong> in the toolbar.</span>
+                </span>
+              </li>
+              <li>
+                <span class="step-num" aria-hidden="true">3</span>
+                <span class="inline-flex flex-wrap items-center gap-x-1.5">
+                  Scroll down and tap
+                  <svg class="step-glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" /><path d="M12 8.5v7M8.5 12h7" /></svg>
+                  <span><strong>Add to Home Screen</strong>.</span>
+                </span>
+              </li>
+            </ol>
+          </div>
+
+          <div id="app-panel-android" role="tabpanel" aria-labelledby="app-tab-android" data-panel="android" class="mt-5" tabindex="0" hidden>
+            <ol class="install-steps" role="list">
+              <li>
+                <span class="step-num" aria-hidden="true">1</span>
+                <span>Open the app in <strong>Chrome</strong>.</span>
+              </li>
+              <li>
+                <span class="step-num" aria-hidden="true">2</span>
+                <span>Tap <strong>Install</strong> when the app asks.</span>
+              </li>
+              <li>
+                <span class="step-num" aria-hidden="true">3</span>
+                <span class="inline-flex flex-wrap items-center gap-x-1.5">
+                  No prompt? Open the menu
+                  <svg class="step-glyph step-glyph--solid" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.7" /><circle cx="12" cy="12" r="1.7" /><circle cx="12" cy="19" r="1.7" /></svg>
+                  <span>and tap <strong>Add to Home screen</strong>.</span>
+                </span>
+              </li>
+            </ol>
+          </div>
+
+          <div id="app-panel-computer" role="tabpanel" aria-labelledby="app-tab-computer" data-panel="computer" class="mt-5" tabindex="0" hidden>
+            <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+              <div class="qr shrink-0 w-36 h-36 rounded-xl bg-brand-cream p-2" set:html={qrSvg} role="img" aria-label={`QR code for ${appHost}`} />
+              <p class="text-brand-cream/90 max-w-[38ch] text-pretty">
+                The app is made for your phone. Point your phone's camera at this code to open it, then follow the steps for your phone.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 flex flex-col sm:flex-row sm:items-center gap-x-6 gap-y-3">
+          <a
+            href={APP_URL}
+            data-open-app
+            class="inline-flex items-center justify-center gap-2 bg-action-fill hover:bg-action-fill-hover text-white font-bold text-lg px-8 py-4 rounded-lg transition-colors duration-150 shadow-[0_10px_24px_-10px_rgba(0,0,0,0.7)]"
+          >
+            Open the {APP_NAME}
+            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 12h14" /></svg>
+          </a>
+          <p class="text-brand-cream/80 text-sm tabular-nums">{appHost}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- The logbook itself, as a new rider first sees it. Decorative: the copy says the same thing. -->
+    <figure class="logbook mx-auto w-full max-w-[24rem] lg:mt-2">
+      <div class="logbook-page" aria-hidden="true">
+        <div class="logbook-cover">
+          <p class="logbook-title">Rider Logbook</p>
+          <p class="logbook-stats">0 rides · 0 laps</p>
+        </div>
+        <div class="logbook-body">
+          <p class="logbook-label">Next heat</p>
+          <div class="logbook-slot">
+            <p class="font-extrabold">No heat inked in yet</p>
+            <p class="logbook-btn">Book a heat</p>
+          </div>
+
+          <p class="logbook-label mt-6">Stamps</p>
+          <ul class="logbook-stamps">
+            {blankStamps.map((i) => (
+              <li class="stamp-blank">{i === 0 ? 'First stamp' : ''}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <figcaption class="mt-5 text-center text-sm text-brand-cream/80 text-pretty">
+        Every logbook starts blank. Your first ride gets the first stamp.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  /* Device tabs: clickable, so the selected state uses action blue */
+  .device-tab {
+    min-height: 44px;
+    padding: 0 1rem;
+    border-radius: 0.375rem;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: rgb(255 244 232 / 0.85);
+    transition: background-color 150ms, color 150ms;
+    cursor: pointer;
+  }
+  .device-tab:hover { color: var(--color-brand-yellow); }
+  .device-tab[aria-selected='true'] {
+    background: var(--color-action-fill);
+    color: #fff;
+  }
+
+  .install-steps {
+    display: grid;
+    gap: 0.875rem;
+    max-width: 46ch;
+    color: rgb(255 244 232 / 0.92);
+  }
+  .install-steps li {
+    display: grid;
+    grid-template-columns: 2.25rem 1fr;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .install-steps strong { color: var(--color-brand-cream); }
+  /* Dashed rim = "not yet", borrowed from the app's first-run steps */
+  .step-num {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 2px dashed var(--color-brand-yellow);
+    border-radius: 50%;
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--color-brand-yellow);
+  }
+  .step-glyph {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: none;
+    stroke: var(--color-brand-cream);
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .step-glyph--solid { fill: var(--color-brand-cream); stroke: none; }
+
+  .qr :global(svg) { width: 100%; height: 100%; display: block; }
+
+  /* ---- Logbook object, in the app's own materials ---- */
+  .logbook-page {
+    --ink: #2a0f0d;
+    --cream: #fff9d9;
+    --tan: #c9b18c;
+    background: var(--cream);
+    border: 2px solid var(--ink);
+    border-radius: 16px;
+    overflow: hidden;
+    color: #5b3f35;
+    transform: rotate(-2deg);
+    box-shadow: 0 28px 48px -22px rgb(26 8 8 / 0.85);
+  }
+  .logbook-cover {
+    background: linear-gradient(135deg, #fdc111 0%, #f7631a 100%);
+    border-bottom: 4px solid var(--ink);
+    padding: 1.25rem 1.25rem 1rem;
+    color: var(--ink);
+  }
+  .logbook-title {
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.1rem);
+    line-height: 1;
+  }
+  .logbook-stats {
+    margin-top: 0.35rem;
+    font-weight: 700;
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .logbook-body { padding: 1.25rem; }
+  .logbook-label {
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--ink);
+    margin-bottom: 0.6rem;
+  }
+  .logbook-slot {
+    border: 2px dashed var(--tan);
+    border-radius: 12px;
+    padding: 0.9rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    color: var(--ink);
+    font-size: 0.95rem;
+  }
+  .logbook-btn {
+    flex-shrink: 0;
+    background: var(--ink);
+    color: #fdc111;
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: 1rem;
+    line-height: 1;
+    padding: 0.55rem 0.8rem;
+    border-radius: 8px;
+  }
+  .logbook-stamps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+  }
+  .stamp-blank {
+    aspect-ratio: 1;
+    border: 2px dashed var(--tan);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #6f5449;
+    padding: 0.25rem;
+  }
+  .stamp-blank:first-child {
+    border-color: #790f0f;
+    color: #790f0f;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .device-tab { transition: none; }
+  }
+</style>
+
+<script>
+  import { APP_URL } from '../../data/site';
+
+  const IN_APP = /FBAN|FBAV|FB_IAB|Messenger|Instagram|Line\/|TikTok|musical_ly|Twitter|Snapchat|Pinterest/i;
+
+  function detectDevice(): 'iphone' | 'android' | 'computer' {
+    const ua = navigator.userAgent;
+    if (/iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return 'iphone';
+    if (/Android/.test(ua)) return 'android';
+    return 'computer';
+  }
+
+  function inAppName(ua: string): string | null {
+    if (!IN_APP.test(ua)) return null;
+    if (/Messenger/i.test(ua)) return 'Messenger';
+    if (/FBAN|FBAV|FB_IAB/i.test(ua)) return 'Facebook';
+    if (/Instagram/i.test(ua)) return 'Instagram';
+    if (/TikTok|musical_ly/i.test(ua)) return 'TikTok';
+    return 'another app';
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-app-invite]').forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+    const location = root.dataset.location ?? 'home';
+
+    function select(key: string, focus = false) {
+      tabs.forEach((t) => {
+        const on = t.dataset.tab === key;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        if (on && focus) t.focus();
+      });
+      panels.forEach((p) => { p.hidden = p.dataset.panel !== key; });
+    }
+
+    const device = detectDevice();
+    select(device);
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab.dataset.tab!));
+      tab.addEventListener('keydown', (e) => {
+        let next = -1;
+        if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = tabs.length - 1;
+        if (next < 0) return;
+        e.preventDefault();
+        select(tabs[next].dataset.tab!, true);
+      });
+    });
+
+    // In-app browsers (most visitors arrive from Facebook/Messenger) can't install a PWA.
+    const appName = inAppName(navigator.userAgent);
+    const notice = root.querySelector<HTMLElement>('[data-inapp-notice]');
+    if (appName && notice) {
+      notice.hidden = false;
+      root.querySelector('[data-inapp-name]')!.textContent = appName;
+      root.querySelector('[data-browser-name]')!.textContent = device === 'iphone' ? 'Safari' : 'Chrome';
+    }
+
+    const copyBtn = root.querySelector<HTMLButtonElement>('[data-copy-link]');
+    copyBtn?.addEventListener('click', async () => {
+      const label = root.querySelector('[data-copy-label]');
+      try {
+        await navigator.clipboard.writeText(APP_URL);
+        if (label) label.textContent = 'Link copied';
+      } catch {
+        root.querySelector<HTMLElement>('[data-copy-fallback]')!.hidden = false;
+      }
+      (window as any).gtag?.('event', 'app_copy_link', { location, in_app: appName ?? 'none' });
+    });
+
+    root.querySelector('[data-open-app]')?.addEventListener('click', () => {
+      (window as any).gtag?.('event', 'app_open_click', { location, device });
+      (window as any).fbq?.('trackCustom', 'AppOpenClick', { location, device });
+    });
+  });
+</script>

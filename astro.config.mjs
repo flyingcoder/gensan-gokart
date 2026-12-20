@@ -5,8 +5,10 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   output: 'static',
-  adapter: netlify(),
-  site: 'https://gensangokart.com',
+  // Build optimized images into dist/ instead of routing them through Netlify's
+  // Image CDN (/.netlify/images), which only exists on Netlify and breaks local builds.
+  adapter: netlify({ imageCDN: false }),
+  site: 'https://gensan-gokart.com',
   integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],

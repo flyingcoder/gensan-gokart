@@ -15,14 +15,13 @@ npm run preview    # preview production build locally
 - **Framework**: Astro (static-first, SSG)
 - **Styling**: Tailwind CSS
 - **Hosting**: Netlify (CI/CD from GitHub, environment variables)
-- **Database**: Supabase Postgres (leads, bookings, form submissions)
-- **Form handling**: Netlify Functions
+- **Bookings**: none on this site. Riders book in the rider app (`APP_URL` in `src/data/site.ts`); groups book over Messenger.
 - **Analytics**: GA4 + Meta Pixel
 
 ## Site structure
 
 Visitor flow (`docs/visitor-flow.md`):
-Hero → Experience Preview → Promo Packages → Safety / FAQ → Booking Form → Footer CTA
+Hero → Experience Preview → Promo Packages → Rider App → Safety / FAQ → Footer CTA (all bookings go through the rider app at /app)
 
 Packages: Family (3–6 pax), Barkadahan (7–10 pax), Team Building (10+ pax)
 
@@ -34,12 +33,8 @@ Packages: Family (3–6 pax), Barkadahan (7–10 pax), Team Building (10+ pax)
 
 ## Environment variables (Netlify dashboard only — never commit)
 
-- `SUPABASE_URL`
-- `SUPABASE_PUBLISHABLE_KEY` (replaces service role key — use for client-side and Netlify Functions)
 - `GA4_MEASUREMENT_ID`
 - `META_PIXEL_ID`
-
-> Supabase no longer uses `SUPABASE_SERVICE_ROLE_KEY`. Use `SUPABASE_PUBLISHABLE_KEY` or a direct connection string. Rely on RLS policies for row-level security.
 
 ## Social links
 
@@ -49,7 +44,6 @@ Packages: Family (3–6 pax), Barkadahan (7–10 pax), Team Building (10+ pax)
 
 ## Before going live
 
-- Enable Supabase RLS on all tables
 - Add GA4 measurement ID and Meta Pixel ID
 - Add LocalBusiness + FAQ schema to Astro SEO config
 - Convert all images to WebP or AVIF

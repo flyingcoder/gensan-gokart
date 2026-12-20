@@ -18,7 +18,7 @@ They mostly arrive on a phone, often from Facebook or Messenger. Their job is to
 
 ## Product Purpose
 
-A marketing and booking site for GenSan GoKart, an off-road go-kart experience in General Santos City, Philippines. It exists to turn local interest (largely social media) into booked rides. Success means visitors submitting the booking form or messaging to reserve, which is tracked through GA4 and Meta Pixel events.
+A marketing and booking site for GenSan GoKart, an off-road go-kart experience in General Santos City, Philippines. It exists to turn local interest (largely social media) into booked rides. Success means visitors booking a heat in the rider app or messaging to reserve, which is tracked through GA4 and Meta Pixel events.
 
 ## Positioning
 
@@ -27,10 +27,10 @@ GenSan GoKart is an **off-road dirt-track** go-kart experience in General Santos
 ## Operating Context
 
 - Visitors are mostly on mobile and often come from Facebook, Messenger or Instagram posts.
-- Messenger is a real booking and inquiry channel alongside the site form.
-- Bookings and leads are stored in Supabase through Netlify Functions.
-- Home page conversion flow (`docs/visitor-flow.md`): Hero → Experience Preview → Promo Packages → Safety / FAQ → Booking Form → Footer CTA.
-- Pages: Home, Packages, Booking, About / Experience, Events (coming soon), Blog / News, Contact / Location.
+- Messenger is a real booking and inquiry channel alongside the rider app, and the channel for group packages.
+- The site takes no bookings itself: riders book in the rider app, groups over Messenger.
+- Home page conversion flow (`docs/visitor-flow.md`): Hero → Experience Preview → Promo Packages → Rider App → Safety / FAQ → Footer CTA (all bookings go through the rider app at /app).
+- Pages: Home, Packages, Rider App, About / Experience, Events (coming soon), Blog / News, Contact / Location.
 
 ## Capabilities and Constraints
 
@@ -51,7 +51,7 @@ GenSan GoKart is an **off-road dirt-track** go-kart experience in General Santos
 
 **Terminology:** "barkada" / "Barkadahan" (friend group) and "pax" (persons) are intentional local terms.
 
-**Technical:** the site is built with Astro (static-first) and Tailwind, hosted on Netlify. Secrets live only in Netlify environment variables. Supabase RLS must be enabled before launch.
+**Technical:** the site is built with Astro (static-first) and Tailwind, hosted on Netlify. Secrets live only in Netlify environment variables.
 
 ## Brand Commitments
 

@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import AppInvite from '../components/app/AppInvite.astro';
+import Footer from '../components/Footer.astro';
+import { MESSENGER_URL, APP_NAME } from '../data/site';
+---
+
+<BaseLayout
+  title="Rider App: Book a Heat and Keep Your Logbook — GenSan GoKart"
+  description="Book a go-kart heat with live kart availability and keep a logbook of every ride. Add the GenSan GoKart app to your phone's home screen."
+>
+  <Nav />
+  <main id="main-content" class="pt-16">
+    <AppInvite as="h1" location="app_page" />
+
+    <section class="bg-brand-dark py-16 md:py-20 px-4 sm:px-6 lg:px-8" aria-labelledby="app-groups-heading">
+      <div class="max-w-3xl mx-auto">
+        <h2 id="app-groups-heading" class="font-display font-black text-brand-cream uppercase text-3xl md:text-4xl leading-none">
+          Booking for a <span class="text-brand-yellow">group</span>?
+        </h2>
+        <p class="text-brand-cream/90 mt-4 text-lg leading-snug text-pretty max-w-[56ch]">
+          The {APP_NAME} books regular rides heat by heat. For a Family, Barkadahan or Team Building package,
+          <a href={MESSENGER_URL} target="_blank" rel="noopener noreferrer" class="text-action-blue hover:text-action-blue-hover underline underline-offset-4 font-semibold">message us on Messenger</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

@@ -68,8 +68,7 @@ const inclusions = ['Helmet for every rider', 'Safety briefing before you ride',
           </ul>
 
           <a
-            href={`/booking?package=${id}`}
-            data-package={id}
+            href="/app"
             class="block text-center bg-action-fill hover:bg-action-fill-hover text-white font-bold py-3.5 rounded-lg transition-colors duration-150"
             onclick={`window.gtag?.('event','reserve_package_click',{package:'${id}'})`}
           >
